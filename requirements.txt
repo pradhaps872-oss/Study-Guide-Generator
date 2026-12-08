@@ -4,6 +4,6 @@ pypdf
 python-docx
 
 # Uncomment the AI SDK your code uses:
-# google-genai
-# openai
-# anthropic
+google-genai
+openai
+anthropic
