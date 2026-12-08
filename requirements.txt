@@ -1,0 +1,9 @@
+streamlit
+python-dotenv
+pypdf
+python-docx
+
+# Uncomment the AI SDK your code uses:
+# google-genai
+# openai
+# anthropic
