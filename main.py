@@ -23,6 +23,26 @@ from pypdf import PdfReader
 import streamlit as st
 from streamlit.runtime.scriptrunner import get_script_run_ctx
 
+import time
+
+def generate_study_guide(client, prompt, models=("gemini-2.5-flash", "gemini-2.5-flash-lite")):
+    last_error = None
+    for model_name in models:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                )
+                return response.text
+            except Exception as e:
+                last_error = e
+                if "503" in str(e) or "UNAVAILABLE" in str(e):
+                    time.sleep(2 * (attempt + 1))  # Wait 2s, then 4s, then 6s
+                else:
+                    raise e  # Raise immediately for non-capacity errors (like bad API key)
+    raise last_error
+
 if __name__ == "__main__" and get_script_run_ctx() is None:
     env = os.environ.copy()
     if os.path.exists(VENV_SITE_PACKAGES):
